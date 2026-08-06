@@ -20,7 +20,7 @@
 * **API:** 문의 제출용 Next.js Route Handler
 * **Validation:** Zod 서버 검증
 * **Database:** Neon PostgreSQL + Drizzle ORM
-* **Deployment:** Vercel
+* **Deployment:** GitHub Pages(정적 프로토타입), Vercel(Next.js Preview/Production)
 * **Observability:** Sentry, 승인된 분석 도구, Vercel 배포 로그
 
 ## 3. 프로젝트 디렉토리 예시
@@ -58,7 +58,7 @@ website
 | **Pages** | `id`, `slug`, `title`, `description` | 페이지 메타데이터와 라우팅 정보 |
 | **Sections** | `id`, `page_id`, `type`, `content` | 페이지 내부 섹션 구성 |
 | **CaseStudies** | `id`, `slug`, `title`, `summary`, `image`, `tags` | 프로젝트 사례와 상세 경로 데이터 |
-| **Inquiries** | `id`, `name`, `email`, `message`, `status` | 문의 폼 제출 기록 |
+| **Inquiries** | `id`, `inquiryType`, `name`, `email`, `company`, `office`, `message`, `privacyConsent`, `consentedAt`, `status`, `source`, `createdAt`, `retentionUntil`, `deletedAt` | 문의 제출·동의·보존·처리 상태 기록 |
 | **Admins** | 후속 설계 | MVP 범위에서 제외 |
 
 ## 6. 도메인별 업무 프로세스
@@ -109,7 +109,8 @@ website
 * 자동 테스트와 콘텐츠 검증
 
 ### Phase 6: 배포 및 운영
-* 배포 파이프라인 구성
+* GitHub Pages 프로토타입과 Vercel 운영 환경 역할 분리
+* Vercel Preview/Production 배포 파이프라인 구성
 * 로그와 오류 모니터링 설정
 
 ### Phase 7: 운영 문서 정리와 반복 개선

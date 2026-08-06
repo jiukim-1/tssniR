@@ -69,7 +69,7 @@
 
 ### 4.3 배포 및 운영
 
-- 배포: Vercel의 Preview/Production 환경
+- 배포: GitHub Pages는 정적 프로토타입, Vercel은 Next.js Preview/Production
 - CI/CD: GitHub Actions
 - 모니터링: Sentry, 배포 로그, 분석 도구
 - 보안: 환경 변수 관리, 입력값 검증, 폼 스팸 방지
@@ -133,7 +133,8 @@
 
 ### Phase 6: 배포 및 운영
 
-- 배포 파이프라인 구성
+- GitHub Pages 프로토타입과 Vercel 운영 환경 분리
+- Vercel Preview/Production 배포 파이프라인 구성
 - 도메인, 보안 헤더, 모니터링 연결
 
 ### Phase 7: 운영 문서 정리와 반복 개선

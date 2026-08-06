@@ -36,7 +36,7 @@
 * **콘텐츠 레이어:** TypeScript 데이터 모듈, 장문 콘텐츠에 한해 MDX
 * **문의 처리:** Next.js Route Handler + Zod
 * **데이터:** Neon PostgreSQL + Drizzle ORM
-* **배포/품질:** Vercel, GitHub Actions, Vitest, Playwright, Lighthouse CI
+* **배포/품질:** GitHub Pages(정적 프로토타입), Vercel(Next.js), GitHub Actions, Vitest, Playwright, Lighthouse CI
 * **운영 및 모니터링:** Vercel 로그, Sentry, 승인된 분석 도구
 
 세부 구현 경계와 변경 절차는 `docs/architecture/technology_stack.md`를 따른다.
@@ -76,3 +76,5 @@
 ## 7. 작업 원칙
 
 문서를 읽었다는 확인 문구만 출력하며 대기하지 않는다. 사용자의 실제 요청을 분석하고, 현재 코드와 체크리스트를 확인한 뒤 범위 안에서 구현과 검증까지 수행한다. 문서의 예시 문구보다 확정된 프로젝트 데이터와 최신 사용자 지시를 우선한다.
+
+화면 수와 URL은 `site_map.md`, 현재 구현 여부와 MVP 완료 조건은 `current_implementation_status.md`, 배포 환경 역할은 `deployment_strategy.md`를 기준으로 판단한다.

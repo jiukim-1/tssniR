@@ -18,6 +18,7 @@
     .type-tabs{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem}
     .type-tabs button{min-height:40px;padding:0.4rem 0.9rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-weight:600}
     .type-tabs button.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+    .prototype-notice{margin:0 0 1rem;padding:0.75rem 0.9rem;border-left:3px solid var(--brand);background:var(--wire-fill);color:var(--muted);font-size:0.9rem}
   </style>
 </head>
 <body data-root="../" data-page="contact">
@@ -38,23 +39,25 @@
       <div class="container">
         <article class="card" style="margin-bottom:1.25rem">
           <h2 class="section__title">TAESUNG S&I 온라인 명함</h2>
-          <p>{COMPANY_KO} · 스마트 건설 토털 솔루션</p>
+          <p>태성에스앤아이 · 스마트 건설 토털 솔루션</p>
           <p>T. +82-2-554-1020 · demo.xiteready.com</p>
         </article>
 
         <div class="wire-grid wire-grid--2" id="form">
           <div>
-            <div class="type-tabs" role="tablist">
-              <button type="button" class="is-active">Business</button>
-              <button type="button">Career</button>
-              <button type="button">Media</button>
-              <button type="button">Other</button>
+            <div class="type-tabs" role="tablist" aria-label="문의 유형">
+              <button type="button" class="is-active" role="tab" aria-selected="true" data-inquiry-type="business">Business</button>
+              <button type="button" role="tab" aria-selected="false" data-inquiry-type="career">Career</button>
+              <button type="button" role="tab" aria-selected="false" data-inquiry-type="media">Media</button>
+              <button type="button" role="tab" aria-selected="false" data-inquiry-type="other">Other</button>
             </div>
             <p class="section__desc" style="margin-bottom:1rem">프로젝트 상담 — 필수: 이름 · Email · 회사 · 프로젝트 개요 · 담당: Business Team</p>
-            <form class="contact-form" action="#" method="post" onsubmit="return false;">
+            <p class="prototype-notice" id="contact-prototype-notice">현재 화면은 공개 프로토타입입니다. 실제 문의 전송은 Next.js MVP에서 연결됩니다.</p>
+            <form class="contact-form" action="#" method="post" onsubmit="return false;" aria-describedby="contact-prototype-notice">
+              <input type="hidden" name="inquiryType" value="business">
               <label>이름 * <input type="text" name="name" placeholder="홍길동" autocomplete="name" required></label>
               <label>Email * <input type="email" name="email" placeholder="email@company.com" autocomplete="email" required></label>
-              <label>회사 * <input type="text" name="company" placeholder="회사명"></label>
+              <label>회사 * <input type="text" name="company" placeholder="회사명" autocomplete="organization" required></label>
               <label>지사
                 <select name="office">
                   <option>서울 본사</option>
@@ -66,10 +69,10 @@
               </label>
               <label>프로젝트 개요 * <textarea name="message" placeholder="공종 · 규모 · 일정" required></textarea></label>
               <label style="font-weight:400;display:flex;gap:0.5rem;align-items:flex-start">
-                <input type="checkbox" name="privacy" style="width:auto;min-height:auto;margin-top:0.2rem">
+                <input type="checkbox" name="privacy" value="agreed" required style="width:auto;min-height:auto;margin-top:0.2rem">
                 <span>개인정보 수집·이용에 동의합니다.</span>
               </label>
-              <button class="btn btn--primary" type="submit">문의하기</button>
+              <button class="btn btn--primary" type="submit" disabled>문의 기능 준비 중</button>
             </form>
           </div>
           <div>
@@ -108,8 +111,13 @@
   <script>
     document.querySelectorAll('.type-tabs button').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.type-tabs button').forEach((b) => b.classList.remove('is-active'));
+        document.querySelectorAll('.type-tabs button').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        document.querySelector('input[name="inquiryType"]').value = btn.dataset.inquiryType;
       });
     });
   </script>

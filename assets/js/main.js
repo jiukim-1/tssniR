@@ -143,17 +143,6 @@
           </div>
         </nav>
         <div class="header-actions">
-          <div class="lang-switch" data-lang-switch>
-            <button class="lang-switch__btn" type="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="lang-menu" aria-label="언어 선택">
-              <span class="lang-switch__code" data-lang-label>KO</span>
-              <span class="lang-switch__caret" aria-hidden="true">▾</span>
-            </button>
-            <ul id="lang-menu" class="lang-switch__menu" role="listbox" hidden>
-              <li role="option" data-lang="ko" aria-selected="true"><button type="button">한국어 <span>KO</span></button></li>
-              <li role="option" data-lang="en" aria-selected="false"><button type="button">English <span>EN</span></button></li>
-              <li role="option" data-lang="ja" aria-selected="false"><button type="button">日本語 <span>JA</span></button></li>
-            </ul>
-          </div>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기">
             <span></span>
           </button>
@@ -212,10 +201,10 @@
               <span class="logo__text">TAESUNG S&I</span>
             </a>
             <p>스마트 건설 토털 솔루션 프로바이더<br>We Create the Future of Infrastructure</p>
-            <form class="footer-newsletter" action="#" method="get" onsubmit="return false;">
+            <form class="footer-newsletter" action="#" method="get" onsubmit="return false;" aria-label="뉴스레터 준비 중">
               <label class="visually-hidden" for="newsletter-email">Newsletter email</label>
-              <input id="newsletter-email" type="email" name="email" placeholder="Newsletter email" autocomplete="email">
-              <button class="btn" type="submit">구독</button>
+              <input id="newsletter-email" type="email" name="email" placeholder="Newsletter 준비 중" autocomplete="email" disabled>
+              <button class="btn" type="submit" disabled>준비 중</button>
             </form>
           </div>
           <div class="footer-nav">
@@ -288,59 +277,9 @@
     });
   }
 
-  const langSwitch = document.querySelector("[data-lang-switch]");
-  if (langSwitch) {
-    const btn = langSwitch.querySelector(".lang-switch__btn");
-    const menu = langSwitch.querySelector(".lang-switch__menu");
-    const label = langSwitch.querySelector("[data-lang-label]");
-    const options = langSwitch.querySelectorAll("[data-lang]");
-    const labels = { ko: "KO", en: "EN", ja: "JA" };
-    const htmlLang = { ko: "ko", en: "en", ja: "ja" };
-
-    function setLang(code) {
-      const next = labels[code] ? code : "ko";
-      if (label) label.textContent = labels[next];
-      document.documentElement.lang = htmlLang[next];
-      try {
-        localStorage.setItem("tssni-lang", next);
-      } catch (e) {}
-      options.forEach((opt) => {
-        opt.setAttribute("aria-selected", String(opt.getAttribute("data-lang") === next));
-      });
-    }
-
-    function closeMenu() {
-      if (!btn || !menu) return;
-      btn.setAttribute("aria-expanded", "false");
-      menu.hidden = true;
-    }
-
-    let saved = "ko";
-    try {
-      saved = localStorage.getItem("tssni-lang") || "ko";
-    } catch (e) {}
-    setLang(saved);
-
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!open));
-      menu.hidden = open;
-    });
-
-    options.forEach((opt) => {
-      opt.querySelector("button").addEventListener("click", () => {
-        setLang(opt.getAttribute("data-lang"));
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!langSwitch.contains(e.target)) closeMenu();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMenu();
-    });
-  }
+  document.querySelectorAll('a[href="#"]').forEach((anchor) => {
+    anchor.setAttribute("aria-disabled", "true");
+    anchor.setAttribute("title", "현재 프로토타입에서는 제공되지 않는 기능입니다.");
+    anchor.addEventListener("click", (event) => event.preventDefault());
+  });
 })();

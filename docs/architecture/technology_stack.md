@@ -15,7 +15,7 @@
 | 콘텐츠 | TypeScript 데이터 모듈 + 필요 시 MDX | 프로젝트·뉴스·인증·지사 등 구조화 콘텐츠를 화면에서 분리 |
 | 폼/API | Next.js Route Handler + Zod | 클라이언트와 서버 양쪽에서 검증하되 서버 검증을 최종 기준으로 사용 |
 | 데이터베이스 | Neon PostgreSQL + Drizzle ORM | 1차로 문의 내역만 저장하며 마이그레이션을 코드로 관리 |
-| 배포 | Vercel | Preview/Production 환경을 분리하고 환경 변수는 배포 환경에서 관리 |
+| 배포 | GitHub Pages + Vercel | Pages는 정적 프로토타입, Vercel은 Next.js Preview/Production |
 | 테스트 | Vitest + Testing Library + Playwright | 단위·컴포넌트·핵심 사용자 흐름을 분리해 검증 |
 | 품질 | ESLint + Prettier + Lighthouse CI | 빌드, 타입, 린트, 테스트, 주요 품질 지표를 CI에서 확인 |
 | CI/CD | GitHub Actions | Pull Request 검증 후 Production 배포 |
@@ -25,7 +25,7 @@
 
 ## 2. 선택 이유
 
-현재 20개의 정적 HTML 화면은 정보 구조를 검증하는 와이어프레임으로 가치가 있지만 반복 마크업, 인라인 스타일, 정적 데이터가 누적되어 있다. Next.js App Router는 공통 레이아웃, 파일 기반 라우팅, 서버 컴포넌트, 메타데이터, 정적 생성과 Route Handler를 한 프로젝트에서 다룰 수 있어 현재 구조를 단계적으로 이관하기 적합하다.
+현재 21개의 정적 HTML 화면은 정보 구조를 검증하는 와이어프레임으로 가치가 있지만 반복 마크업, 인라인 스타일, 정적 데이터가 누적되어 있다. Next.js App Router는 공통 레이아웃, 파일 기반 라우팅, 서버 컴포넌트, 메타데이터, 정적 생성과 Route Handler를 한 프로젝트에서 다룰 수 있어 현재 구조를 단계적으로 이관하기 적합하다.
 
 Tailwind CSS는 도입하지 않는다. 기존 CSS에 색상, 간격, 반응형 규칙이 이미 있으므로 이를 디자인 토큰과 CSS Modules로 정리하는 편이 시각적 회귀와 불필요한 재작업을 줄인다.
 
@@ -93,3 +93,5 @@ website/
 ## 7. 변경 절차
 
 이 결정을 바꾸려면 새로운 ADR에서 변경 이유, 마이그레이션 비용, 보안·운영 영향을 기록한다. 다른 문서와 충돌할 경우 이 문서를 기술 구현의 기준으로 삼는다.
+
+배포 환경별 역할과 전환 기준은 `deployment_strategy.md`를 따른다.
