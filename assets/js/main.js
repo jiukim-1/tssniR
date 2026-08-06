@@ -1,6 +1,19 @@
 (function () {
   const root = document.body.dataset.root || "";
   const page = document.body.dataset.page || "";
+  const supportedLanguages = ["ko", "en", "ja"];
+  const storedLanguage = localStorage.getItem("tssni-language");
+  let currentLanguage = supportedLanguages.includes(storedLanguage) ? storedLanguage : "ko";
+
+  const commonText = {
+    ko: { about: "회사소개", tech: "기술소개", projects: "프로젝트 저장소", consulting: "교육/컨설팅", promo: "홍보센터", locations: "오시는 길", contact: "문의하기", privacy: "개인정보처리방침", terms: "이용약관", menuOpen: "메뉴 열기", menuClose: "메뉴 닫기", mainNav: "주 메뉴", mobileNav: "모바일 메뉴" },
+    en: { about: "About", tech: "Technology", projects: "Projects", consulting: "Education / Consulting", promo: "News & Events", locations: "Locations", contact: "Contact", privacy: "Privacy Policy", terms: "Terms of Use", menuOpen: "Open menu", menuClose: "Close menu", mainNav: "Main navigation", mobileNav: "Mobile navigation" },
+    ja: { about: "会社紹介", tech: "技術紹介", projects: "プロジェクト", consulting: "教育・コンサルティング", promo: "広報センター", locations: "アクセス", contact: "お問い合わせ", privacy: "プライバシーポリシー", terms: "利用規約", menuOpen: "メニューを開く", menuClose: "メニューを閉じる", mainNav: "メインメニュー", mobileNav: "モバイルメニュー" },
+  };
+
+  function t(key) {
+    return commonText[currentLanguage][key] || commonText.ko[key] || key;
+  }
 
   const routes = {
     home: root + "index.html",
@@ -11,6 +24,8 @@
     promo: root + "promotion/video.html",
     locations: root + "locations/index.html",
     contact: root + "contact/index.html",
+    privacy: root + "privacy.html",
+    terms: root + "terms.html",
   };
 
   const aboutPages = [
@@ -114,41 +129,53 @@
     atc: "consulting",
     video: "promo",
     news: "promo",
+    "news-detail": "promo",
     event: "promo",
+    "event-detail": "promo",
     character: "promo",
     locations: "locations",
     seoul: "locations",
     csi: "locations",
     global: "locations",
     contact: "contact",
+    privacy: "",
+    terms: "",
   };
   const activeNavKey = pageToNav[page] || "";
 
   function headerHTML() {
     return `
       <div class="container site-header__inner">
-        <a class="logo" href="${routes.home}" aria-label="TAESUNG S&I 홈">
+        <a class="logo" href="${routes.home}" aria-label="TAESUNG S&I Home">
           <span class="logo__mark">TS</span>
           <span class="logo__text">TAESUNG S&I</span>
         </a>
-        <nav class="nav-desktop" aria-label="주 메뉴">
-          ${desktopDropdown("회사소개", routes.about, aboutPages, "about")}
-          ${desktopDropdown("기술소개", routes.tech, techPages, "tech")}
-          ${desktopDropdown("프로젝트 저장소", routes.projects, projectPages, "projects")}
-          ${desktopDropdown("교육/컨설팅", routes.consulting, consultingPages, "consulting")}
-          ${desktopDropdown("홍보센터", routes.promo, promoPages, "promo")}
-          ${desktopDropdown("오시는 길", routes.locations, locationPages, "locations")}
+        <nav class="nav-desktop" aria-label="${t("mainNav")}">
+          ${desktopDropdown(t("about"), routes.about, aboutPages, "about")}
+          ${desktopDropdown(t("tech"), routes.tech, techPages, "tech")}
+          ${desktopDropdown(t("projects"), routes.projects, projectPages, "projects")}
+          ${desktopDropdown(t("consulting"), routes.consulting, consultingPages, "consulting")}
+          ${desktopDropdown(t("promo"), routes.promo, promoPages, "promo")}
+          ${desktopDropdown(t("locations"), routes.locations, locationPages, "locations")}
           <div class="nav-item">
-            <a class="nav-item__trigger" href="${routes.contact}"${activeNavKey === "contact" ? ' aria-current="page"' : ""}>문의하기</a>
+            <a class="nav-item__trigger" href="${routes.contact}"${activeNavKey === "contact" ? ' aria-current="page"' : ""}>${t("contact")}</a>
           </div>
         </nav>
         <div class="header-actions">
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기">
+          <div class="lang-switch">
+            <button class="lang-switch__btn" type="button" aria-expanded="false" aria-controls="language-menu"><span>${currentLanguage.toUpperCase()}</span><span class="lang-switch__caret" aria-hidden="true">▾</span></button>
+            <ul class="lang-switch__menu" id="language-menu" hidden>
+              <li aria-selected="${currentLanguage === "ko"}"><button type="button" data-language="ko">한국어 <span>KO</span></button></li>
+              <li aria-selected="${currentLanguage === "en"}"><button type="button" data-language="en">English <span>EN</span></button></li>
+              <li aria-selected="${currentLanguage === "ja"}"><button type="button" data-language="ja">日本語 <span>JA</span></button></li>
+            </ul>
+          </div>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="${t("menuOpen")}">
             <span></span>
           </button>
         </div>
       </div>
-      <nav id="mobile-nav" class="nav-mobile" aria-label="모바일 메뉴">
+      <nav id="mobile-nav" class="nav-mobile" aria-label="${t("mobileNav")}">
         <div class="container">
           <details class="nav-mobile__group"${activeNavKey === "about" ? " open" : ""}>
             <summary>회사소개</summary>
@@ -174,7 +201,7 @@
             <summary>오시는 길</summary>
             ${locationPages.map(([l, h, k]) => link(h, l, k)).join("")}
           </details>
-          <a href="${routes.contact}"${page === "contact" ? ' aria-current="page"' : ""}>문의하기</a>
+          <a href="${routes.contact}"${page === "contact" ? ' aria-current="page"' : ""}>${t("contact")}</a>
         </div>
       </nav>
     `;
@@ -219,8 +246,8 @@
         <div class="footer-bottom">
           <p>© 2026 태성에스앤아이. All rights reserved.</p>
           <div class="footer-legal">
-            <a href="#">개인정보처리방침</a>
-            <a href="#">이용약관</a>
+            <a href="${routes.privacy}">${t("privacy")}</a>
+            <a href="${routes.terms}">${t("terms")}</a>
           </div>
         </div>
       </div>
@@ -240,6 +267,34 @@
   if (footerMount) {
     footerMount.innerHTML = footerHTML();
     footerMount.classList.add("site-footer");
+  }
+
+  document.documentElement.lang = currentLanguage;
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const values = { ko: element.dataset.ko, en: element.dataset.en, ja: element.dataset.ja };
+    if (values[currentLanguage]) element.textContent = values[currentLanguage];
+  });
+
+  const languageButton = document.querySelector(".lang-switch__btn");
+  const languageMenu = document.getElementById("language-menu");
+  if (languageButton && languageMenu) {
+    languageButton.addEventListener("click", () => {
+      const open = languageButton.getAttribute("aria-expanded") === "true";
+      languageButton.setAttribute("aria-expanded", String(!open));
+      languageMenu.hidden = open;
+    });
+    languageMenu.querySelectorAll("button[data-language]").forEach((button) => {
+      button.addEventListener("click", () => {
+        localStorage.setItem("tssni-language", button.dataset.language);
+        location.reload();
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".lang-switch")) {
+        languageButton.setAttribute("aria-expanded", "false");
+        languageMenu.hidden = true;
+      }
+    });
   }
 
   function keyFromHref(href) {
@@ -271,7 +326,7 @@
     toggle.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!open));
-      toggle.setAttribute("aria-label", open ? "메뉴 열기" : "메뉴 닫기");
+      toggle.setAttribute("aria-label", open ? t("menuOpen") : t("menuClose"));
       mobileNav.classList.toggle("is-open", !open);
       document.body.classList.toggle("nav-open", !open);
     });
