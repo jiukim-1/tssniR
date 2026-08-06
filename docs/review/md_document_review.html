@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown 문서 통합 요약 및 정합성 검토</title>
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --text: #1f1f1f;
+      --line: #e7e2d8;
+      --brand: #4f6bed;
+      --brand-2: #7c3aed;
+      --good: #2f855a;
+      --warn: #b7791f;
+      --bad: #c53030;
+      --soft-blue: #eef2ff;
+      --soft-green: #edfdf3;
+      --soft-amber: #fff7e6;
+      --soft-red: #fff1f1;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Pretendard, Apple SD Gothic Neo, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .hero {
+      background: transparent;
+      color: var(--text);
+      padding: 36px 24px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 10px; line-height: 1.25; }
+    h1 { font-size: clamp(1.9rem, 2.7vw, 2.5rem); letter-spacing: -0.04em; }
+    h2 { font-size: clamp(1.2rem, 1.7vw, 1.55rem); letter-spacing: -0.03em; }
+    h3 { font-size: 0.98rem; }
+    p { margin: 0 0 10px; }
+
+    .subtitle {
+      max-width: 860px;
+      color: #4b5563;
+      font-size: 0.96rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .meta-card, .section-card, .issue-card, .note-card, .table-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .meta-card {
+      padding: 14px;
+      min-height: 88px;
+      box-shadow: none;
+    }
+
+    .meta-label {
+      font-size: .76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 6px;
+    }
+
+    .meta-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .main {
+      padding: 18px 0 48px;
+    }
+
+    .section {
+      margin-top: 16px;
+    }
+
+    .section-card {
+      padding: 18px;
+      box-shadow: none;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: .88rem;
+      max-width: 760px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      min-width: 980px;
+    }
+
+    thead th {
+      background: #faf9f6;
+      color: #374151;
+      font-size: .84rem;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      font-size: .88rem;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill.blue { background: var(--soft-blue); color: #1d4ed8; }
+    .pill.green { background: var(--soft-green); color: var(--good); }
+    .pill.amber { background: var(--soft-amber); color: #b45309; }
+    .pill.red { background: var(--soft-red); color: var(--bad); }
+    .pill.gray { background: #f3f4f6; color: #374151; }
+
+    .bullets {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .bullets li { margin-bottom: 6px; }
+
+    .issue-card, .note-card {
+      padding: 16px;
+    }
+
+    .issue-card h3, .note-card h3 { margin-bottom: 8px; }
+
+    .issue-card.good { border-left: 4px solid var(--good); }
+    .issue-card.warn { border-left: 4px solid var(--warn); }
+    .issue-card.bad { border-left: 4px solid var(--bad); }
+    .note-card.info { border-left: 4px solid var(--brand); }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .score {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: none;
+    }
+
+    .score strong {
+      display: block;
+      font-size: .98rem;
+      margin-bottom: 4px;
+    }
+
+    .score small {
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .summary-band {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .summary-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: none;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: .95rem;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .summary-card span {
+      display: block;
+      font-size: .84rem;
+      color: var(--muted);
+    }
+
+    .workflow-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      box-shadow: none;
+    }
+
+    .workflow-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .start-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      box-shadow: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .start-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--brand) 0%, var(--brand-2) 100%);
+    }
+
+    .start-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--soft-blue);
+      color: #1d4ed8;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .start-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .start-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .start-card li {
+      margin-bottom: 6px;
+    }
+
+    .flow-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      box-shadow: none;
+      position: relative;
+    }
+
+    .flow-card::after {
+      content: "↓";
+      position: absolute;
+      left: 50%;
+      bottom: -18px;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      font-weight: 900;
+    }
+
+    .flow-card:last-child::after {
+      display: none;
+    }
+
+    .flow-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .flow-index {
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .flow-title {
+      font-size: .98rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .flow-subtitle {
+      color: var(--muted);
+      font-size: .84rem;
+      margin-top: 2px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .flow-panel {
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .flow-panel h4 {
+      margin-bottom: 6px;
+      font-size: .85rem;
+      color: #374151;
+    }
+
+    .flow-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .flow-panel li {
+      margin-bottom: 5px;
+    }
+
+    .flow-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .flow-tags span {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #f8f7f4;
+      color: #334155;
+      font-size: .74rem;
+      font-weight: 700;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--soft-blue);
+      color: #1d4ed8;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .workflow-label {
+      font-weight: 800;
+      font-size: .95rem;
+      color: #0f172a;
+    }
+
+    .workflow-note {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .workflow-flow {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+
+    .workflow-flow li {
+      margin-bottom: 7px;
+    }
+
+    .mini-table {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 8px 14px;
+      margin-top: 12px;
+      font-size: .84rem;
+    }
+
+    .mini-table .head {
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .mini-table .body {
+      color: #0f172a;
+    }
+
+    .footer {
+      padding: 24px 0 42px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .anchor-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .anchor-row a {
+      color: #374151;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: .8rem;
+      box-shadow: none;
+    }
+
+    .anchor-row a:hover { background: #faf9f6; }
+
+    .tagline {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tagline span {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #4b5563;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: .76rem;
+    }
+
+    @media (max-width: 980px) {
+      .meta-grid, .grid-2, .grid-3, .scoreboard, .summary-band, .flow-grid, .start-grid { grid-template-columns: 1fr; }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Markdown 문서 통합 요약 및 정합성 검토</h1>
+      <p class="subtitle">
+        저장소 내 모든 `.md` 파일의 목적, 실행 방향, 핵심 내용을 한눈에 정리하고,
+        문서 간 정합성·적합성·방향성을 함께 검토한 보고서입니다.
+      </p>
+
+      <div class="tagline" aria-label="핵심 키워드">
+        <span>RAG SaaS</span>
+        <span>Freemium</span>
+        <span>Polyglot MSA</span>
+        <span>Security Guardrails</span>
+        <span>Document Governance</span>
+      </div>
+
+      <nav class="anchor-row" aria-label="섹션 바로가기">
+        <a href="#summary">문서별 요약</a>
+        <a href="#direction">공통 방향성</a>
+        <a href="#review">정합성 검토</a>
+        <a href="#priority">우선 정리 항목</a>
+        <a href="#start-guide">실행 착수 순서</a>
+        <a href="#workflow">전체 워크플로우</a>
+        <a href="#conclusion">한 줄 결론</a>
+      </nav>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="meta-label">분석 대상</div>
+          <div class="meta-value">11개 MD 문서</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">핵심 제품</div>
+          <div class="meta-value">PDF 기반 AI RAG SaaS</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">아키텍처</div>
+          <div class="meta-value">Node.js + Python</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">검토 포커스</div>
+          <div class="meta-value">정합성 · 적합성 · 방향성</div>
+        </div>
+      </div>
+
+      <div class="summary-band" aria-label="요약 결론">
+        <div class="summary-card">
+          <strong>총평</strong>
+          <span>현재 문서 세트는 같은 제품 비전을 공유하며, 실행용으로도 바로 사용할 수 있는 수준입니다.</span>
+        </div>
+        <div class="summary-card">
+          <strong>핵심 보완점</strong>
+          <span>벡터 스키마 반영, README 보강, 레거시 표현 정리가 우선입니다.</span>
+        </div>
+        <div class="summary-card">
+          <strong>권장 진행</strong>
+          <span>원칙 → 비전 → 리스크 → 실행 → 기능 순으로 읽고 적용하면 흐름이 가장 안정적입니다.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap">
+      <section class="section section-card" id="summary">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Section 01</div>
+            <h2>1. 문서별 요약</h2>
+          </div>
+          <div class="section-desc">각 파일이 맡는 역할과 실제 적용 지점을 짧게 요약한 영역입니다.</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>파일</th>
+                <th>의도</th>
+                <th>핵심 내용 요약</th>
+                <th>실행 방향성</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ai_system_prompt.md</strong></td>
+                <td>최상위 운영 원칙 정의</td>
+                <td>AI 역할, 문서 주입 우선순위, 보안 가드레일, RAG 파이프라인, 기술 스택, DB 스키마, 개발 Phase를 규정</td>
+                <td><span class="pill blue">모든 답변과 구현의 기준점</span></td>
+              </tr>
+              <tr>
+                <td><strong>project_direction_design.md</strong></td>
+                <td>프로젝트 비전/사업 방향 정리</td>
+                <td>PDF 기반 AI SaaS MVP, Freemium 모델, Node.js/Python 폴리글랏, RAG 구현, 단계별 MVP 로드맵 제시</td>
+                <td><span class="pill blue">제품 방향성과 기능 우선순위 결정</span></td>
+              </tr>
+              <tr>
+                <td><strong>considerations.md</strong></td>
+                <td>리스크/설계 보강</td>
+                <td>아키텍처 다이어그램, DB 스키마, 파일 보안, 비용 방어, 토큰 다이어트, 스토리지 보안 강조</td>
+                <td><span class="pill amber">구현 전 사전 검토 체크리스트</span></td>
+              </tr>
+              <tr>
+                <td><strong>roadmap_guide.md</strong></td>
+                <td>장기 로드맵/학습 가이드</td>
+                <td>GitHub Student Developer Pack 활용처, 기획→개발→배포→마케팅 흐름, 도구 활용 전략 안내</td>
+                <td><span class="pill gray">전체 프로젝트 생애주기 가이드</span></td>
+              </tr>
+              <tr>
+                <td><strong>todo-list.md</strong></td>
+                <td>실행 체크리스트</td>
+                <td>단계별 작업 항목을 실제 수행 가능한 작업 단위로 쪼갬</td>
+                <td><span class="pill green">당장 할 일 관리용</span></td>
+              </tr>
+              <tr>
+                <td><strong>README.md</strong></td>
+                <td>저장소 소개</td>
+                <td>현재는 매우 짧은 안내 문구만 존재</td>
+                <td><span class="pill red">프로젝트 소개 문서로는 보강 필요</span></td>
+              </tr>
+              <tr>
+                <td><strong>action_guideline.md</strong></td>
+                <td>초기 실행 절차</td>
+                <td>모노레포 구성, 환경 변수, Node/Python 분리, RAG 엔진, 프론트엔드 연동 절차 제시</td>
+                <td><span class="pill blue">초기 셋업/구현 순서 안내</span></td>
+              </tr>
+              <tr>
+                <td><strong>process.md</strong></td>
+                <td>시스템 구조 명세</td>
+                <td>프론트엔드/백엔드/DB 역할 분리, 폴리글랏 아키텍처, DB 컬렉션, 단계별 개발 흐름 정리</td>
+                <td><span class="pill blue">설계서 겸 구현 설명서</span></td>
+              </tr>
+              <tr>
+                <td><strong>rules.md</strong></td>
+                <td>프롬프트/LLM 제어 규칙</td>
+                <td>Temperature, Top_P, Max Tokens, CoT, RAG, ReAct 등 프롬프트 엔지니어링 지침</td>
+                <td><span class="pill gray">AI 프롬프트 설계 참고서</span></td>
+              </tr>
+              <tr>
+                <td><strong>functional_specification_document.md</strong></td>
+                <td>화면/기능 명세</td>
+                <td>랜딩, 인증, 대시보드, 채팅, 마이페이지 기능과 정책을 정의</td>
+                <td><span class="pill blue">프론트엔드/UX 구현 기준</span></td>
+              </tr>
+              <tr>
+                <td><strong>work_instruction.md</strong></td>
+                <td>운영/툴셋 활용 지침</td>
+                <td>학생 개발자 패키지 도구를 각 단계에 어떻게 활용할지 설명</td>
+                <td><span class="pill gray">도구 선택 및 운영 가이드</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="direction">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Section 02</div>
+              <h2>2. 문서 간 공통 방향성</h2>
+            </div>
+            <div class="section-desc">문서 전체가 어떤 제품 축으로 묶여 있는지, 그리고 어디서 반복 강화되는지를 확인합니다.</div>
+          </div>
+          <div class="grid-2">
+            <div class="note-card info">
+              <h3>공통 제품 축</h3>
+              <ul class="bullets">
+                <li>모든 문서는 <strong>PDF 기반 RAG AI SaaS</strong>를 중심으로 정렬되어 있습니다.</li>
+                <li>핵심 공통축은 업로드 → 파싱 → Chunking → 임베딩 → 저장 → 검색 → 생성 → 스트리밍 응답입니다.</li>
+                <li><strong>Free/Pro Freemium 정책</strong>과 <strong>Node.js + Python 폴리글랏 구조</strong>가 반복적으로 일관되게 등장합니다.</li>
+                <li><strong>보안/비용 방어</strong>(Rate Limit, 비밀키 분리, 파일 검증)가 여러 문서에서 강화됩니다.</li>
+              </ul>
+            </div>
+            <div class="scoreboard" aria-label="핵심 공통축">
+              <div class="score">
+                <strong>RAG 파이프라인</strong>
+                <small>문서 업로드 → 처리 → 검색 → 생성</small>
+              </div>
+              <div class="score">
+                <strong>Freemium 모델</strong>
+                <small>Free 제한 / Pro 무제한</small>
+              </div>
+              <div class="score">
+                <strong>보안 가드레일</strong>
+                <small>환경변수·검증·Rate Limit</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="review">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Section 03</div>
+              <h2>3. 정합성 / 적합성 / 방향성 검토</h2>
+            </div>
+            <div class="section-desc">문서끼리 충돌하는 지점, 중복되는 지점, 보강이 필요한 지점을 함께 본 검토 결과입니다.</div>
+          </div>
+          <div class="grid-2">
+            <div class="issue-card good">
+              <h3>정합성이 좋은 부분</h3>
+              <ul class="bullets">
+                <li>`ai_system_prompt.md`, `project_direction_design.md`, `considerations.md`, `process.md`, `functional_specification_document.md`는 같은 제품 비전과 기술 흐름을 공유합니다.</li>
+                <li>문서 업로드, RAG, 스트리밍 응답, Stripe/Twilio/SendGrid/Sentry/Datadog 연결 방향이 일관됩니다.</li>
+                <li>보안 원칙(`.env`, 하드코딩 금지, 파일 검증, Rate Limiting)은 반복적으로 강화되고 있습니다.</li>
+              </ul>
+            </div>
+
+            <div class="issue-card warn">
+              <h3>일부 어긋나는 부분</h3>
+              <ol class="bullets">
+                <li><strong>DB 스키마 범위 불일치</strong><br />`ai_system_prompt.md`에는 `Vectors(Chunks)`가 빠져 있고, 다른 문서에는 포함되어 있습니다.</li>
+                <li><strong>문서 역할 중복/경계 모호성</strong><br />비전·설계·실행 문서가 아키텍처와 로드맵을 일부 중복 설명합니다.</li>
+                <li><strong>구형 또는 잔재성 표현 존재</strong><br />`todo-list.md`의 `User, Feedback` 예시와 `README.md`의 짧은 소개는 현재 맥락과 어긋납니다.</li>
+                <li><strong>대화형 문구 잔존</strong><br />`project_direction_design.md` 말미의 질문형 문장은 설계 문서의 종결부로는 다소 중복적입니다.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="issue-card bad" style="margin-top: 16px;">
+            <h3>방향성 평가</h3>
+            <p>
+              전체 방향성은 <strong>좋음</strong>입니다. 특히 “RAG SaaS + Freemium + Polyglot + Security Guardrails” 축이 매우 선명합니다.
+              다만 문서가 누적되며 일부 항목이 중복되고 이전 프로젝트 형태의 흔적을 남기고 있어,
+              다음 단계에서는 <strong>문서 역할 재정의와 용어 통일</strong>이 필요합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="priority">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Section 04</div>
+              <h2>4. 우선 정리하면 좋은 항목 및 반영 결과</h2>
+            </div>
+            <div class="section-desc">우선 정리 대상은 이미 반영된 상태를 기준으로 정리했고, 남은 후속 보강 포인트까지 함께 표시했습니다.</div>
+          </div>
+          <div class="pill green" style="margin-bottom: 14px;">반영 상태: 완료 및 후속 점검 중</div>
+          <div class="grid-2">
+            <div class="note-card info">
+              <h3>반영 완료 사항</h3>
+              <ul class="bullets">
+                <li><strong>벡터 저장 구조 반영</strong> — `Vectors` 또는 `Document_Chunks` 컬렉션을 최상위 스키마에 포함하는 방향으로 정리함</li>
+                <li><strong>`todo-list.md` 레거시 정리</strong> — `Feedback` 중심 표현을 현재 스키마 맥락으로 맞추는 작업을 반영함</li>
+              </ul>
+            </div>
+            <div class="note-card info">
+              <h3>후속 보강 항목</h3>
+              <ul class="bullets">
+                <li><strong>README 보강</strong> — 개요, 아키텍처, 기술 스택, 실행 방법을 추가해 공개 안내문으로 확장하는 작업이 남아 있음</li>
+                <li><strong>문서 책임 분리</strong> — 규칙 / 비전 / 리스크 / 구조 / 기능 / 체크리스트 역할을 더 선명하게 분리하는 후속 정리가 필요함</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <h3>책임별 MD 파일 목록</h3>
+            <div class="grid-3">
+              <div class="workflow-card">
+                <div class="workflow-top">
+                  <div class="step-badge">1</div>
+                  <div class="workflow-label">운영 원칙 / 규칙</div>
+                </div>
+                <div class="mini-table">
+                  <div class="head">참고 파일</div>
+                  <div class="body"><strong>ai_system_prompt.md</strong> → <strong>rules.md</strong></div>
+                  <div class="head">언제 참고?</div>
+                  <div class="body">답변 방식, 문서 우선순위, 보안 기준, LLM 파라미터를 먼저 고정해야 할 때</div>
+                  <div class="head">어떻게 활용?</div>
+                  <div class="body">가장 먼저 읽고, 이후 모든 설계·코드 작성 기준선으로 삼으며 변경이 생기면 우선 이 문서를 갱신합니다.</div>
+                </div>
+                <p class="workflow-note">작업방향: 구현 이전에 반드시 기준을 세우는 영역입니다. 에이전트 성격, 금지 규칙, 프롬프트 제어값을 여기서 확정하고 필요 시 가장 먼저 재검토합니다.</p>
+              </div>
+
+              <div class="workflow-card">
+                <div class="workflow-top">
+                  <div class="step-badge">2</div>
+                  <div class="workflow-label">비전 / 사업 방향</div>
+                </div>
+                <div class="mini-table">
+                  <div class="head">참고 파일</div>
+                  <div class="body"><strong>project_direction_design.md</strong> → <strong>roadmap_guide.md</strong></div>
+                  <div class="head">언제 참고?</div>
+                  <div class="body">기능 범위, 수익 모델, 단계별 로드맵, 스택 선택을 판단할 때</div>
+                  <div class="head">어떻게 활용?</div>
+                  <div class="body">MVP 범위를 정하고, 무엇을 먼저 만들지 우선순위를 정할 때 기준 문서로 쓰며 요구사항 변경 시 함께 다시 봅니다.</div>
+                </div>
+                <p class="workflow-note">작업방향: 기능을 더할지 뺄지 고민될 때 가장 먼저 보는 문서군입니다. 제품이 어디로 가야 하는지 정리하고 이후 로드맵 수정의 출발점이 됩니다.</p>
+              </div>
+
+              <div class="workflow-card">
+                <div class="workflow-top">
+                  <div class="step-badge">3</div>
+                  <div class="workflow-label">리스크 / 보안 / 설계 검토</div>
+                </div>
+                <div class="mini-table">
+                  <div class="head">참고 파일</div>
+                  <div class="body"><strong>considerations.md</strong> → <strong>process.md</strong></div>
+                  <div class="head">언제 참고?</div>
+                  <div class="body">파일 업로드, 스토리지, DB 구조, 내부 통신, 비용 제어를 설계할 때</div>
+                  <div class="head">어떻게 활용?</div>
+                  <div class="body">구현 전에 충돌 가능성을 점검하고, 누락된 보안/운영 장치를 보강할 때 쓰며 설계 변경이 생기면 즉시 다시 참고합니다.</div>
+                </div>
+                <p class="workflow-note">작업방향: 시스템이 실제로 안전하게 돌아갈지 확인하는 체크 포인트입니다. 구현 전후 모두 유효하며 운영 리스크가 보이면 우선 여기로 돌아옵니다.</p>
+              </div>
+
+              <div class="workflow-card">
+                <div class="workflow-top">
+                  <div class="step-badge">4</div>
+                  <div class="workflow-label">실행 체크리스트 / 작업 지침</div>
+                </div>
+                <div class="mini-table">
+                  <div class="head">참고 파일</div>
+                  <div class="body"><strong>action_guideline.md</strong> → <strong>work_instruction.md</strong> → <strong>todo-list.md</strong></div>
+                  <div class="head">언제 참고?</div>
+                  <div class="body">실제 폴더 생성, 환경 세팅, 단계별 구현, 진행률 확인이 필요할 때</div>
+                  <div class="head">어떻게 활용?</div>
+                  <div class="body">초기 셋업부터 실행 점검까지 실제 작업 순서대로 따라가며 체크하고, 진행상황에 따라 계속 갱신합니다.</div>
+                </div>
+                <p class="workflow-note">작업방향: 아이디어를 실제 작업 단위로 바꾸는 구간입니다. 구현을 진행하면서 계속 갱신하며, 완료 여부를 추적하는 기준선으로 씁니다.</p>
+              </div>
+
+              <div class="workflow-card">
+                <div class="workflow-top">
+                  <div class="step-badge">5</div>
+                  <div class="workflow-label">기능 / 화면 명세</div>
+                </div>
+                <div class="mini-table">
+                  <div class="head">참고 파일</div>
+                  <div class="body"><strong>functional_specification_document.md</strong></div>
+                  <div class="head">언제 참고?</div>
+                  <div class="body">랜딩, 인증, 업로드, 채팅, 마이페이지 화면을 만들 때</div>
+                  <div class="head">어떻게 활용?</div>
+                  <div class="body">UI 구성, 버튼 동작, 제한 정책을 프론트엔드 구현 기준으로 삼고, 화면 변경 요청이 생기면 우선 이 문서를 조정합니다.</div>
+                </div>
+                <p class="workflow-note">작업방향: 화면 설계를 구체화하고, 사용자 흐름이 어디서 막히지 않게 조정하는 데 사용합니다. UI/UX 변경 시 가장 직접적인 참고 문서입니다.</p>
+              </div>
+
+              <div class="workflow-card">
+                <div class="workflow-top">
+                  <div class="step-badge">6</div>
+                  <div class="workflow-label">저장소 소개</div>
+                </div>
+                <div class="mini-table">
+                  <div class="head">참고 파일</div>
+                  <div class="body"><strong>README.md</strong></div>
+                  <div class="head">언제 참고?</div>
+                  <div class="body">외부 사람에게 프로젝트를 설명하거나, 저장소 첫 진입점을 만들 때</div>
+                  <div class="head">어떻게 활용?</div>
+                  <div class="body">프로젝트 개요, 실행법, 구조, 링크를 정리하는 공개 안내문으로 활용하고, 외부 공유용 설명이 필요할 때 우선 보완합니다.</div>
+                </div>
+                <p class="workflow-note">작업방향: 내부 설계 문서를 외부 공유 가능한 소개 문서로 바꾸는 역할입니다. 저장소 첫 진입점이므로 변경사항을 가장 늦게 반영하기보다 주기적으로 갱신합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="start-guide">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Section 05</div>
+              <h2>5. 실행 착수 순서</h2>
+            </div>
+            <div class="section-desc">실제 작업에 들어갈 때는 아래 순서대로 읽고, 각 단계별 문서를 함께 참조하면 흐름이 훨씬 덜 흔들립니다.</div>
+          </div>
+
+          <div class="start-grid">
+            <div class="start-card">
+              <div class="start-step">1</div>
+              <h3>기준과 제약부터 고정</h3>
+              <p>가장 먼저 읽을 문서:</p>
+              <ul>
+                <li><strong>ai_system_prompt.md</strong></li>
+                <li><strong>considerations.md</strong></li>
+                <li><strong>rules.md</strong></li>
+              </ul>
+              <p class="workflow-note">이 단계는 답변 방식, 보안 원칙, 파일 처리 기준, 비용 방어 조건을 먼저 확정하는 용도입니다.</p>
+            </div>
+
+            <div class="start-card">
+              <div class="start-step">2</div>
+              <h3>제품 방향과 우선순위 확정</h3>
+              <p>다음으로 읽을 문서:</p>
+              <ul>
+                <li><strong>project_direction_design.md</strong></li>
+                <li><strong>roadmap_guide.md</strong></li>
+              </ul>
+              <p class="workflow-note">MVP 범위, Freemium 정책, 폴리글랏 구조, Phase 흐름을 여기서 고정해야 이후 구현이 덜 흔들립니다.</p>
+            </div>
+
+            <div class="start-card">
+              <div class="start-step">3</div>
+              <h3>실행 문서로 작업 전환</h3>
+              <p>바로 펼쳐서 쓸 문서:</p>
+              <ul>
+                <li><strong>action_guideline.md</strong></li>
+                <li><strong>todo-list.md</strong></li>
+                <li><strong>functional_specification_document.md</strong></li>
+                <li><strong>process.md</strong></li>
+                <li><strong>work_instruction.md</strong></li>
+                <li><strong>README.md</strong></li>
+              </ul>
+              <p class="workflow-note">이 단계는 폴더 생성, 환경 세팅, 화면/기능 구현, 진행 체크, 외부 공유까지 실제 작업으로 연결하는 구간입니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Section 06</div>
+              <h2>6. 착수부터 개발 종료까지의 전체 워크플로우</h2>
+            </div>
+            <div class="section-desc">이 문서를 기준으로 실제 개발이 어떤 순서로 흘러가야 하는지 한눈에 보는 장기 실행 흐름입니다.</div>
+          </div>
+
+          <div class="flow-wrap">
+            <div class="flow-card">
+              <div class="flow-header">
+                <div class="flow-index">1</div>
+                <div>
+                  <div class="flow-title">기준 정렬과 리스크 고정</div>
+                  <div class="flow-subtitle">무엇을 만들지보다, 무엇을 지키고 어떤 제약이 있는지 먼저 확정</div>
+                </div>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-panel">
+                  <h4>참고 문서</h4>
+                  <ul>
+                    <li><strong>ai_system_prompt.md</strong></li>
+                    <li><strong>considerations.md</strong></li>
+                    <li><strong>rules.md</strong></li>
+                  </ul>
+                </div>
+                <div class="flow-panel">
+                  <h4>작업 목표</h4>
+                  <ul>
+                    <li>답변 톤, 문서 우선순위, 보안 원칙, 파일 처리 기준 확정</li>
+                    <li>Rate Limit, 비밀키 분리, 업로드 제한, 환각 제어 정책 고정</li>
+                    <li>개발 중 흔들리면 가장 먼저 돌아오는 기준선 설정</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flow-tags">
+                <span>규칙</span><span>보안</span><span>가드레일</span><span>기준선</span>
+              </div>
+            </div>
+
+            <div class="flow-card">
+              <div class="flow-header">
+                <div class="flow-index">2</div>
+                <div>
+                  <div class="flow-title">제품 방향과 구현 우선순위 확정</div>
+                  <div class="flow-subtitle">서비스가 어디로 가야 하는지와 MVP 범위를 먼저 고정</div>
+                </div>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-panel">
+                  <h4>참고 문서</h4>
+                  <ul>
+                    <li><strong>project_direction_design.md</strong></li>
+                    <li><strong>roadmap_guide.md</strong></li>
+                  </ul>
+                </div>
+                <div class="flow-panel">
+                  <h4>작업 목표</h4>
+                  <ul>
+                    <li>Freemium 정책과 RAG SaaS 방향성 고정</li>
+                    <li>Node.js / Python 폴리글랏 역할 분리 확정</li>
+                    <li>Phase 1~5의 큰 로드맵과 산출물 기준 정리</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flow-tags">
+                <span>비전</span><span>로드맵</span><span>우선순위</span><span>MVP</span>
+              </div>
+            </div>
+
+            <div class="flow-card">
+              <div class="flow-header">
+                <div class="flow-index">3</div>
+                <div>
+                  <div class="flow-title">프로젝트 뼈대와 문서 책임 분리</div>
+                  <div class="flow-subtitle">폴더 구조, 역할 경계, 기능 단위 문서를 실제 개발 흐름으로 변환</div>
+                </div>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-panel">
+                  <h4>참고 문서</h4>
+                  <ul>
+                    <li><strong>action_guideline.md</strong></li>
+                    <li><strong>process.md</strong></li>
+                    <li><strong>functional_specification_document.md</strong></li>
+                  </ul>
+                </div>
+                <div class="flow-panel">
+                  <h4>작업 목표</h4>
+                  <ul>
+                    <li>모노레포/폴더 구조 세팅 및 실행 경로 분리</li>
+                    <li>화면, API, DB, 서비스 계층의 책임 구분</li>
+                    <li>프론트엔드가 어떤 기능을 어떻게 호출해야 하는지 명세 고정</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flow-tags">
+                <span>구조</span><span>명세</span><span>역할분리</span><span>실행골격</span>
+              </div>
+            </div>
+
+            <div class="flow-card">
+              <div class="flow-header">
+                <div class="flow-index">4</div>
+                <div>
+                  <div class="flow-title">개발 실행과 기능 구축</div>
+                  <div class="flow-subtitle">인증, 업로드, 파싱, 임베딩, 채팅, 결제, 알림을 실제로 구현</div>
+                </div>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-panel">
+                  <h4>참고 문서</h4>
+                  <ul>
+                    <li><strong>todo-list.md</strong></li>
+                    <li><strong>functional_specification_document.md</strong></li>
+                    <li><strong>work_instruction.md</strong></li>
+                  </ul>
+                </div>
+                <div class="flow-panel">
+                  <h4>작업 목표</h4>
+                  <ul>
+                    <li>실제 작업을 작은 체크박스 단위로 분해</li>
+                    <li>기능별 화면과 서버 동작을 순서대로 연결</li>
+                    <li>진행률과 완료 기준을 문서에 따라 지속 갱신</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flow-tags">
+                <span>체크리스트</span><span>구현</span><span>연동</span><span>진행관리</span>
+              </div>
+            </div>
+
+            <div class="flow-card">
+              <div class="flow-header">
+                <div class="flow-index">5</div>
+                <div>
+                  <div class="flow-title">검증, 보강, 문서화</div>
+                  <div class="flow-subtitle">완성 후 점검과 외부 공유를 위해 문서를 다시 정리</div>
+                </div>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-panel">
+                  <h4>참고 문서</h4>
+                  <ul>
+                    <li><strong>README.md</strong></li>
+                    <li><strong>md_document_review.html</strong></li>
+                    <li><strong>ai_system_prompt.md</strong> 재점검</li>
+                  </ul>
+                </div>
+                <div class="flow-panel">
+                  <h4>작업 목표</h4>
+                  <ul>
+                    <li>누락된 스키마/정책/문서 경계를 보강</li>
+                    <li>저장소 첫 진입점인 README를 외부 공유 가능한 수준으로 확장</li>
+                    <li>회고 및 다음 사이클 착수를 위한 기준 문서 갱신</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flow-tags">
+                <span>검증</span><span>문서화</span><span>회고</span><span>배포준비</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="conclusion">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Section 07</div>
+              <h2>7. 한 줄 결론</h2>
+            </div>
+            <div class="section-desc">전체 문서 세트에 대한 최종 판단을 짧게 정리한 마무리 구간입니다.</div>
+          </div>
+          <div class="issue-card good">
+            <p>
+              현재 md 문서들은 전체적으로 같은 방향을 바라보고 있지만,
+              <strong>스키마 범위와 일부 레거시 표현을 정리하면 훨씬 더 일관된 설계 문서 세트가 됩니다.</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        생성 대상: <code>md_document_review.html</code> · 저장소 내 마크다운 문서의 요약과 검토를 브라우저에서 볼 수 있도록 구성
+      </div>
+    </div>
+  </main>
+</body>
+</html>

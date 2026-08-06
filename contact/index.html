@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문의하기 — TAESUNG S&I</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <style>
+    .contact-form{display:grid;gap:0.85rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:1.25rem}
+    .contact-form label{display:grid;gap:0.35rem;font-size:0.88rem;font-weight:600}
+    .contact-form input,.contact-form select,.contact-form textarea{width:100%;min-height:42px;padding:0.55rem 0.75rem;border:1px solid var(--line);border-radius:var(--radius);font:inherit;background:#fff}
+    .contact-form textarea{min-height:120px;resize:vertical}
+    .accordion details{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--surface);margin-bottom:0.6rem}
+    .accordion summary{cursor:pointer;padding:0.9rem 1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+    .accordion summary::-webkit-details-marker{display:none}
+    .accordion .panel{padding:0 1rem 1rem;color:var(--muted);font-size:0.92rem}
+    .type-tabs{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem}
+    .type-tabs button{min-height:40px;padding:0.4rem 0.9rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-weight:600}
+    .type-tabs button.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+  </style>
+</head>
+<body data-root="../" data-page="contact">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div data-header></div>
+  <main id="main" class="site-main">
+    <header class="page-hero page-hero--brand">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>문의</span><span>›</span><span>문의하기</span></nav>
+        <p class="page-kicker">Contact Us</p>
+        <h1 class="page-title">문의하기</h1>
+        <p class="page-lead">Business · Career · Media · Other — 유형별 맞춤 문의</p>
+      </div>
+    </header>
+    <div class="page-toc-bar"><div class="container"><nav class="toc" aria-label="이 페이지에서"><span class="toc__label">On this page</span><a href="#form">문의 폼</a><a href="#faq">FAQ</a></nav></div></div>
+
+    <section class="section">
+      <div class="container">
+        <article class="card" style="margin-bottom:1.25rem">
+          <h2 class="section__title">TAESUNG S&I 온라인 명함</h2>
+          <p>{COMPANY_KO} · 스마트 건설 토털 솔루션</p>
+          <p>T. +82-2-554-1020 · demo.xiteready.com</p>
+        </article>
+
+        <div class="wire-grid wire-grid--2" id="form">
+          <div>
+            <div class="type-tabs" role="tablist">
+              <button type="button" class="is-active">Business</button>
+              <button type="button">Career</button>
+              <button type="button">Media</button>
+              <button type="button">Other</button>
+            </div>
+            <p class="section__desc" style="margin-bottom:1rem">프로젝트 상담 — 필수: 이름 · Email · 회사 · 프로젝트 개요 · 담당: Business Team</p>
+            <form class="contact-form" action="#" method="post" onsubmit="return false;">
+              <label>이름 * <input type="text" name="name" placeholder="홍길동" autocomplete="name" required></label>
+              <label>Email * <input type="email" name="email" placeholder="email@company.com" autocomplete="email" required></label>
+              <label>회사 * <input type="text" name="company" placeholder="회사명"></label>
+              <label>지사
+                <select name="office">
+                  <option>서울 본사</option>
+                  <option>CSI 대전</option>
+                  <option>CSI 부산</option>
+                  <option>싱가포르</option>
+                  <option>일본 도쿄</option>
+                </select>
+              </label>
+              <label>프로젝트 개요 * <textarea name="message" placeholder="공종 · 규모 · 일정" required></textarea></label>
+              <label style="font-weight:400;display:flex;gap:0.5rem;align-items:flex-start">
+                <input type="checkbox" name="privacy" style="width:auto;min-height:auto;margin-top:0.2rem">
+                <span>개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <button class="btn btn--primary" type="submit">문의하기</button>
+            </form>
+          </div>
+          <div>
+            <div class="wire-box" style="margin-bottom:1rem">Diagram<br>담당자 매트릭스 — Business · Career · Media · Other × 지사</div>
+            <div class="wire-box">Diagram<br>CRM 연동 — Submit · 스팸방지 · 개인정보 동의</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section__head"><h2 class="section__title">FAQ</h2></div>
+        <div class="accordion">
+          <details open>
+            <summary>BIM 컨설팅 문의 절차는? <span>+</span></summary>
+            <div class="panel">Business 문의를 선택 후 프로젝트 개요를 작성해 주시면 담당자가 2영업일 내 연락드립니다.</div>
+          </details>
+          <details><summary>XiteReady 데모는 어떻게 신청하나요? <span>+</span></summary><div class="panel">문의 유형 Business를 선택하고 프로젝트 개요에 데모 요청을 적어 주세요.</div></details>
+          <details><summary>교육과정 일정은 어디서 확인하나요? <span>+</span></summary><div class="panel"><a href="../consulting/education.html">교육/컨설팅</a> 페이지에서 확인하실 수 있습니다.</div></details>
+          <details><summary>인증서 원본은 어디서 받나요? <span>+</span></summary><div class="panel"><a href="../about/certificates.html">인증 및 특허</a> 페이지를 참고해 주세요.</div></details>
+          <details><summary>채용 지원은 어떻게 하나요? <span>+</span></summary><div class="panel">문의 유형 Career를 선택해 주세요.</div></details>
+          <details><summary>해외 프로젝트 협력 문의는? <span>+</span></summary><div class="panel">Business 문의와 지사 선택을 함께 남겨 주세요.</div></details>
+          <details><summary>CI/BI 로고 사용 가이드는? <span>+</span></summary><div class="panel"><a href="../about/ci-bi.html">CI/BI</a> 페이지에서 확인하세요.</div></details>
+          <details><summary>ISO 19650 컨설팅 범위는? <span>+</span></summary><div class="panel">교육/컨설팅 및 Business 문의를 통해 안내드립니다.</div></details>
+          <details><summary>프로젝트 PDF·백서 요청은? <span>+</span></summary><div class="panel">Other 또는 Business로 요청해 주세요.</div></details>
+          <details><summary>교육 수료증·Autodesk 시험은? <span>+</span></summary><div class="panel">교육과정 담당자가 안내합니다.</div></details>
+          <details><summary>견적·제안 요청은? <span>+</span></summary><div class="panel">Business 문의를 이용해 주세요.</div></details>
+          <details><summary>데모·POC 일정은? <span>+</span></summary><div class="panel">XiteReady 데모 요청 시 일정 조율을 도와드립니다.</div></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-footer></div>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    document.querySelectorAll('.type-tabs button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.type-tabs button').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+      });
+    });
+  </script>
+</body>
+</html>
