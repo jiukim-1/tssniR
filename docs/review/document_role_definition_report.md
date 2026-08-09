@@ -28,6 +28,8 @@
 | 이 프로젝트를 왜 만들고 어떤 가치를 제공하는가? | [`project_direction_design.md`](../strategy/project_direction_design.md) |
 | 어떤 URL과 메뉴가 존재하는가? | [`site_map.md`](../spec/site_map.md) |
 | 각 화면에서 사용자가 무엇을 할 수 있어야 하는가? | [`functional_specification_document.md`](../spec/functional_specification_document.md) |
+| 화면에 사용할 콘텐츠의 출처와 공개 승인 상태는 무엇인가? | [`content_source_and_approval_registry.md`](../content/content_source_and_approval_registry.md) |
+| 색상·서체·공통 컴포넌트와 반응형 규칙은 무엇인가? | [`design_system.md`](../design/design_system.md) |
 | 현재 무엇이 구현되었고 MVP 완료 조건은 무엇인가? | [`current_implementation_status.md`](../spec/current_implementation_status.md) |
 | 어떤 기술을 사용하며 무엇을 사용하지 않는가? | [`technology_stack.md`](../architecture/technology_stack.md) |
 | 시스템 구성요소와 데이터는 어떻게 흐르는가? | [`process.md`](../architecture/process.md) |
@@ -101,7 +103,23 @@
 - **수명 주기:** 기능 구현 또는 검증 결과가 바뀔 때마다 갱신하는 살아 있는 문서.
 - **판정:** 목표와 현재를 연결하는 핵심 문서다. 기능 요구의 원본은 `functional_specification_document.md`로 두고 이 문서는 차이와 완료 판정에 집중한다.
 
-### 3.4 아키텍처 문서
+### 3.4 콘텐츠 및 디자인 기준 문서
+
+#### [`content_source_and_approval_registry.md`](../content/content_source_and_approval_registry.md)
+
+- **정의된 역할:** 화면에 사용하는 문구·수치·인물·프로젝트·자산의 출처, 확인 상태, 공개 승인과 담당자를 관리하는 콘텐츠 사실성 기준 문서.
+- **포함해야 할 내용:** 콘텐츠 ID, 사용 위치, 출처, 확정·부분 확인·임시·보류·운영 확정 필요 상태, 확인 사항, 담당자와 확인일.
+- **포함하지 않을 내용:** 페이지 레이아웃, 개발 진행 체크박스, 상세 기능 동작, 장문의 분석 과정.
+- **수명 주기:** 콘텐츠 근거·공개 범위·승인 결과가 바뀔 때 갱신.
+
+#### [`design_system.md`](../design/design_system.md)
+
+- **정의된 역할:** 디자인 토큰, 공통 컴포넌트, 반응형과 상태·접근성 규칙을 관리하는 시각 기준 문서.
+- **포함해야 할 내용:** 현재 구현값과 승인 상태, 컴포넌트 변형, 화면 폭, interaction 상태, 페이지 디자인 완료 조건.
+- **포함하지 않을 내용:** 페이지별 원고, 기술 스택, 실시간 작업 상태, 콘텐츠 사실 승인.
+- **수명 주기:** 공통 디자인 규칙 또는 구현 CSS 토큰이 바뀔 때 함께 갱신.
+
+### 3.5 아키텍처 문서
 
 #### [`technology_stack.md`](../architecture/technology_stack.md)
 
@@ -137,7 +155,7 @@
 - **수명 주기:** 배포 환경이나 운영 전환 정책이 바뀔 때 갱신.
 - **판정:** 역할이 비교적 명확하다. 실제 배포 명령은 운영 지침에 두고 전략과 분리한다.
 
-### 3.5 실행 및 운영 문서
+### 3.6 실행 및 운영 문서
 
 #### [`action_guideline.md`](../operations/action_guideline.md)
 
@@ -165,7 +183,14 @@
 - **수명 주기:** 가장 자주 갱신되는 살아 있는 문서.
 - **판정:** 체크리스트 역할에 적합하다. 단계명은 로드맵과 동일하게 유지하되 세부 진행 상태는 이 문서만 소유한다.
 
-### 3.6 AI 및 참고 문서
+#### [`content_first_development_checklist.md`](../tasks/content_first_development_checklist.md)
+
+- **정의된 역할:** 콘텐츠 확인과 개발을 병행하는 권장 순서 및 단계별 완료 조건을 설명하는 실행 가이드.
+- **포함해야 할 내용:** 각 단계의 수행 항목, 결과물과 다음 단계 진입 조건.
+- **포함하지 않을 내용:** 완료·진행·대기 체크 상태와 현재 우선순위. 현재 상태는 `todo-list.md`만 소유한다.
+- **수명 주기:** 콘텐츠 우선 개발 절차나 단계 조건이 바뀔 때 갱신.
+
+### 3.7 AI 및 참고 문서
 
 #### [`ai_system_prompt.md`](../prompts/ai_system_prompt.md)
 

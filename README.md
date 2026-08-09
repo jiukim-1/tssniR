@@ -23,8 +23,11 @@ Next.js App Router, React, TypeScript, Global CSS/CSS Modules, Zod, Neon Postgre
 - [화면 및 기능 정의서](docs/spec/functional_specification_document.md)
 - [사이트맵 및 URL 기준](docs/spec/site_map.md)
 - [현재 구현 상태 및 MVP 완료 기준](docs/spec/current_implementation_status.md)
+- [콘텐츠 출처·승인 관리표](docs/content/content_source_and_approval_registry.md)
+- [디자인 시스템 기준](docs/design/design_system.md)
 - [실행 로드맵](docs/strategy/roadmap_guide.md)
 - [실행 체크리스트](docs/tasks/todo-list.md)
+- [초보자용 프로젝트 문서 뷰어](docs/viewer/index.html)
 - [프로젝트 분석 보고서](docs/review/project_analysis_report.md)
 
 ## 현재 와이어프레임 확인

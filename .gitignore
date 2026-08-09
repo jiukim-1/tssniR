@@ -6,6 +6,13 @@ dist/
 coverage/
 playwright-report/
 test-results/
+tmp/
+temp/
+__pycache__/
+*.py[cod]
+
+# Regenerable documentation output
+docs/viewer/generated/
 
 # Environment variables and secrets
 .env
