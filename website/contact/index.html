@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문의하기 — TAESUNG SNI</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <style>
+    .contact-form{display:grid;gap:0.85rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:1.25rem}
+    .contact-form label{display:grid;gap:0.35rem;font-size:0.88rem;font-weight:600}
+    .contact-form input,.contact-form select,.contact-form textarea{width:100%;min-height:42px;padding:0.55rem 0.75rem;border:1px solid var(--line);border-radius:var(--radius);font:inherit;background:#fff}
+    .contact-form textarea{min-height:120px;resize:vertical}
+    .accordion details{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--surface);margin-bottom:0.6rem}
+    .accordion summary{cursor:pointer;padding:0.9rem 1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+    .accordion summary::-webkit-details-marker{display:none}
+    .accordion .panel{padding:0 1rem 1rem;color:var(--muted);font-size:0.92rem}
+    .type-tabs{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem}
+    .type-tabs button{min-height:40px;padding:0.4rem 0.9rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-weight:600}
+    .type-tabs button.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+    .prototype-notice{margin:0 0 1rem;padding:0.75rem 0.9rem;border-left:3px solid var(--brand);background:var(--wire-fill);color:var(--muted);font-size:0.9rem}
+  </style>
+</head>
+<body data-root="../" data-page="contact">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div data-header></div>
+  <main id="main" class="site-main">
+    <header class="page-hero page-hero--brand">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>문의</span><span>›</span><span>문의하기</span></nav>
+        <p class="page-kicker">Contact Us</p>
+        <h1 class="page-title">문의하기</h1>
+        <p class="page-lead">Business · Career · Media · Other — 유형별 맞춤 문의</p>
+      </div>
+    </header>
+    <div class="page-toc-bar"><div class="container"><nav class="toc" aria-label="이 페이지에서"><span class="toc__label">On this page</span><a href="#form">문의 폼</a><a href="#faq">FAQ</a></nav></div></div>
+
+    <section class="section">
+      <div class="container">
+        <article class="card" style="margin-bottom:1.25rem">
+          <h2 class="section__title">TAESUNG SNI 문의 안내</h2>
+          <p>태성에스앤아이 · 스마트 건설 토털 솔루션</p>
+          <p>T. +82-2-554-1020 · demo.xiteready.com</p>
+        </article>
+
+        <div class="wire-grid wire-grid--2" id="form">
+          <div>
+            <div class="type-tabs" role="tablist" aria-label="문의 유형">
+              <button type="button" class="is-active" role="tab" aria-selected="true" data-inquiry-type="project">프로젝트 수행</button>
+              <button type="button" role="tab" aria-selected="false" data-inquiry-type="consulting">BIM 컨설팅</button>
+              <button type="button" role="tab" aria-selected="false" data-inquiry-type="education">교육</button>
+              <button type="button" role="tab" aria-selected="false" data-inquiry-type="technology">기술·XiteReady</button>
+            </div>
+            <p class="section__desc" style="margin-bottom:1rem">문의 목적에 맞춰 공종·국가·현재 단계·필요 지원을 남기는 구조입니다.</p>
+            <p class="prototype-notice" id="contact-prototype-notice">담당자·수신처·개인정보 보유기간과 전송 방식 확정 전입니다. 현재 입력 내용은 전송·저장되지 않습니다.</p>
+            <form class="contact-form" action="#" method="post" onsubmit="return false;" aria-describedby="contact-prototype-notice">
+              <input type="hidden" name="inquiryType" value="project">
+              <label>이름 * <input type="text" name="name" placeholder="홍길동" autocomplete="name" required></label>
+              <label>Email * <input type="email" name="email" placeholder="email@company.com" autocomplete="email" required></label>
+              <label>회사 * <input type="text" name="company" placeholder="회사명" autocomplete="organization" required></label>
+              <label>지사
+                <select name="office">
+                  <option>서울 본사</option>
+                  <option>CSI 대전</option>
+                  <option>CSI 부산</option>
+                  <option>싱가포르</option>
+                  <option>일본 도쿄</option>
+                </select>
+              </label>
+              <label>상황과 필요한 지원 * <textarea name="message" placeholder="공종 · 국가 · 현재 단계 · 해결하려는 문제" required></textarea></label>
+              <label style="font-weight:400;display:flex;gap:0.5rem;align-items:flex-start">
+                <input type="checkbox" name="privacy" value="agreed" required style="width:auto;min-height:auto;margin-top:0.2rem">
+                <span>개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <button class="btn btn--primary" type="submit" disabled>문의 기능 준비 중</button>
+            </form>
+          </div>
+          <div>
+            <div class="wire-box" style="margin-bottom:1rem">운영 확정 필요<br>프로젝트 · 컨설팅 · 교육 · 기술 문의별 담당자와 수신처</div>
+            <div class="wire-box">운영 확정 필요<br>전송 방식 · 스팸방지 · 개인정보 동의·보유·삭제</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section__head"><h2 class="section__title">FAQ</h2></div>
+        <div class="accordion">
+          <details open>
+            <summary>BIM 컨설팅 문의 절차는? <span>+</span></summary>
+            <div class="panel">BIM 컨설팅 유형을 선택하고 조직·프로젝트의 현재 체계와 목표를 작성해 주세요. 실제 응답 절차는 운영 확정 후 안내합니다.</div>
+          </details>
+          <details><summary>XiteReady 관련 문의는 어떻게 남기나요? <span>+</span></summary><div class="panel">기술·XiteReady 유형을 선택하고 현장 문제와 확인하려는 기능을 적어 주세요. 데모 제공 범위는 공식 기능 확인 후 안내합니다.</div></details>
+          <details><summary>교육과정 일정은 어디서 확인하나요? <span>+</span></summary><div class="panel"><a href="../consulting/education.html">교육/컨설팅</a> 페이지에서 확인하실 수 있습니다.</div></details>
+          <details><summary>인증서 원본은 어디서 받나요? <span>+</span></summary><div class="panel"><a href="../about/certificates.html">인증 및 특허</a> 페이지를 참고해 주세요.</div></details>
+          <details><summary>채용 지원은 어떻게 하나요? <span>+</span></summary><div class="panel">문의 유형 Career를 선택해 주세요.</div></details>
+          <details><summary>해외 프로젝트 협력 문의는? <span>+</span></summary><div class="panel">프로젝트 수행 유형과 관련 지사를 선택해 주세요.</div></details>
+          <details><summary>CI/BI 로고 사용 가이드는? <span>+</span></summary><div class="panel"><a href="../about/ci-bi.html">CI/BI</a> 페이지에서 확인하세요.</div></details>
+          <details><summary>ISO 19650 컨설팅 범위는? <span>+</span></summary><div class="panel">BIM 컨설팅 유형에서 현재 정보관리 체계와 목표를 알려주세요.</div></details>
+          <details><summary>프로젝트 PDF·백서 요청은? <span>+</span></summary><div class="panel">Other 또는 Business로 요청해 주세요.</div></details>
+          <details><summary>교육 수료증·Autodesk 시험은? <span>+</span></summary><div class="panel">교육과정 담당자가 안내합니다.</div></details>
+          <details><summary>견적·제안 요청은? <span>+</span></summary><div class="panel">프로젝트 수행 유형에서 공종·국가·단계와 필요한 지원을 알려주세요.</div></details>
+          <details><summary>데모·POC 일정은? <span>+</span></summary><div class="panel">XiteReady 데모 요청 시 일정 조율을 도와드립니다.</div></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-footer></div>
+  <script src="../assets/js/main.js?v=797f1f7"></script>
+  <script>
+    const inquiryButtons = [...document.querySelectorAll('.type-tabs button')];
+    function selectInquiry(btn) {
+      if (!btn) return;
+      inquiryButtons.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      document.querySelector('input[name="inquiryType"]').value = btn.dataset.inquiryType;
+    }
+    inquiryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectInquiry(btn);
+      });
+    });
+    const requestedType = new URLSearchParams(location.search).get('type');
+    const aliases = { engineering: 'project', construction: 'project', data: 'consulting' };
+    const normalizedType = aliases[requestedType] || requestedType;
+    selectInquiry(inquiryButtons.find((btn) => btn.dataset.inquiryType === normalizedType) || inquiryButtons[0]);
+  </script>
+</body>
+</html>
