@@ -337,4 +337,31 @@
     anchor.setAttribute("title", "현재 프로토타입에서는 제공되지 않는 기능입니다.");
     anchor.addEventListener("click", (event) => event.preventDefault());
   });
+
+  const reportLauncher = document.querySelector("[data-report-launcher]");
+  if (reportLauncher) {
+    const reportToggle = reportLauncher.querySelector(".report-launcher__toggle");
+    const reportPanel = reportLauncher.querySelector(".report-launcher__panel");
+    const reportClose = reportLauncher.querySelector(".report-launcher__close");
+
+    const setReportPanel = (open) => {
+      reportToggle.setAttribute("aria-expanded", String(open));
+      reportPanel.hidden = !open;
+      if (open) reportClose.focus();
+    };
+
+    reportToggle.addEventListener("click", () => {
+      setReportPanel(reportToggle.getAttribute("aria-expanded") !== "true");
+    });
+    reportClose.addEventListener("click", () => {
+      setReportPanel(false);
+      reportToggle.focus();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !reportPanel.hidden) {
+        setReportPanel(false);
+        reportToggle.focus();
+      }
+    });
+  }
 })();
