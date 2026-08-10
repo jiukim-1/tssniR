@@ -54,6 +54,14 @@ a:hover {
   color: var(--brand);
 }
 
+/* 키보드 사용자가 현재 선택한 링크·버튼을 놓치지 않도록 공통 초점 표시 */
+a:focus-visible,
+button:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 3px solid #287fc1;
+  outline-offset: 3px;
+}
+
 ul {
   margin: 0;
   padding: 0;
