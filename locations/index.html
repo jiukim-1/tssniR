@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오시는 길 — TAESUNG SNI</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body data-root="../" data-page="locations">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div data-header></div>
+  <main id="main" class="site-main">
+    <header class="page-hero page-hero--brand">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>오시는 길</span></nav>
+        <p class="page-kicker">Locations</p>
+        <h1 class="page-title">오시는 길</h1>
+        <p class="page-lead">국내외 5곳+ 거점 — 본사 · CSI · 글로벌 지사</p>
+        <nav class="subnav">
+          <a href="#seoul">서울 본사</a>
+          <a href="#csi">CSI 대전·부산</a>
+          <a href="#global">글로벌 지사</a>
+        </nav>
+      </div>
+    </header>
+    <div class="page-toc-bar"><div class="container"><nav class="toc" aria-label="이 페이지에서"><span class="toc__label">On this page</span><a href="#map">지도</a><a href="#offices">거점</a><a href="#transit">교통</a></nav></div></div>
+
+    <section class="section" id="map">
+      <div class="container">
+        <div class="filter-bar">
+          <button type="button" class="is-active">서울</button>
+          <button type="button">대전</button>
+          <button type="button">부산</button>
+          <button type="button">SG</button>
+          <button type="button">TYO</button>
+        </div>
+        <div class="wire-box wire-box--hero">Map API · 마커 클릭 → 거점 탭 연동</div>
+      </div>
+    </section>
+
+    <section class="section" id="offices">
+      <div class="container">
+        <div class="section__head"><h2 class="section__title">거점 정보</h2></div>
+        <div class="wire-grid wire-grid--2">
+          <article class="card" id="seoul">
+            <h3>서울 본사</h3>
+            <p>서울특별시 ○○구 ○○로 00</p>
+            <p>Seoul, Republic of Korea (Placeholder)</p>
+            <p>T. +82-2-554-1020</p>
+            <p>사업·기술·경영의 국내 수행 중심</p>
+            <p class="note">주소(한/영) · 연락처 · 교통 안내 · 연계 프로젝트 2건</p>
+          </article>
+          <article class="card" id="csi">
+            <h3>CSI 대전</h3>
+            <p>싱가포르 철도·도로·항만 프로젝트의 현지 협업 기반</p>
+            <p><a href="../projects/detail.html">T301 임시 사례 →</a></p>
+            <p class="note">2016~ 사업 의미와 공식 역할 확인 필요</p>
+          </article>
+          <article class="card">
+            <h3>CSI 부산</h3>
+            <p>일본 도로·철도 인프라 프로젝트와 기술 파트너십 기반</p>
+            <p class="note">2023~ 사업 의미와 공식 역할 확인 필요</p>
+          </article>
+          <article class="card" id="global">
+            <h3>싱가포르 지사</h3>
+            <p>주소(한/영) · 연락처 · 교통 안내</p>
+            <p class="note">연계 프로젝트 2건</p>
+          </article>
+          <article class="card">
+            <h3>일본 도쿄 지사</h3>
+            <p>주소(한/영) · 연락처 · 교통 안내</p>
+            <p class="note">연계 프로젝트 2건</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="transit">
+      <div class="container">
+        <div class="wire-box wire-box--tall">Diagram<br>교통 · 주차 · 접근성 (WCAG) — 거점별 안내</div>
+        <div class="section__head" style="margin-top:1.5rem"><h2 class="section__title">거점별 대표 사진</h2></div>
+        <div class="wire-grid wire-grid--3">
+          <div class="wire-box wire-box--tall">Photo<br>Singapore</div>
+          <div class="wire-box wire-box--tall">Photo<br>Tokyo</div>
+          <div class="wire-box wire-box--tall">Photo<br>Seoul / CSI</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="container">
+        <h2>해외·지역 프로젝트 협업을 준비 중이신가요?</h2>
+        <p>국가, 공종, 단계와 필요한 현지 지원 범위를 알려주세요.</p>
+        <div class="cta-banner__actions">
+          <a class="btn btn--primary" href="../contact/index.html?type=project">지역 프로젝트 문의</a>
+          <a class="btn btn--outline" href="#offices">거점 역할 보기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-footer></div>
+  <script src="../assets/js/main.js?v=797f1f7"></script>
+</body>
+</html>
